@@ -62,6 +62,7 @@ namespace DingoUnityExtensions.Performance.Pools
             public override string ToString() => _lockFlags.ToString();
         }
 
+        // static: 3 — issue distinct pool keys within this process.
         private static ulong _lastId;
         private static readonly ConcurrentDictionary<ulong, NativeArrayWrapper> Pooled = new();
         private static readonly ConcurrentDictionary<int, ConcurrentStack<NativeArrayWrapper>> Free = new();
